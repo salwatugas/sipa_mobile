@@ -162,13 +162,7 @@ class _HomePageState extends State<HomePage> {
                         'assets/maskot_1.png',
                         fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) {
-                          return const Center(
-                            child: Icon(
-                              Icons.error_outline,
-                              color: Colors.yellow,
-                              size: 28,
-                            ),
-                          );
+                          return const SizedBox.shrink();
                         },
                       ),
                     ),
@@ -270,7 +264,7 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         child: BottomNavigationBar(
-          currentIndex: 0,
+          currentIndex: _currentIndex,
           onTap: (index) async {
             if (index == 0) {
               setState(() {
