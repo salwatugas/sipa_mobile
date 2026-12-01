@@ -175,11 +175,11 @@ class _FeaturePageState extends State<FeaturePage> {
     );
   }
 
-  // ---------- Header gradient ----------
+  // ---------- Header gradient + maskot ----------
   Widget _buildHeader() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(24, 28, 24, 32),
+      padding: const EdgeInsets.fromLTRB(24, 24, 16, 28),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.bottomLeft,
@@ -191,28 +191,53 @@ class _FeaturePageState extends State<FeaturePage> {
           bottomRight: Radius.circular(32),
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          VectorIcon(type: info.icon, color: Colors.white, size: 30),
-          const SizedBox(height: 16),
-          Text(
-            info.title,
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-              height: 1.25,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                VectorIcon(type: info.icon, color: Colors.white, size: 28),
+                const SizedBox(height: 12),
+                Text(
+                  info.title,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                    height: 1.25,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  info.subtitle,
+                  style: GoogleFonts.nunito(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xFFE1F5EE),
+                    height: 1.55,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            info.subtitle,
-            style: GoogleFonts.nunito(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: const Color(0xFFE1F5EE),
-              height: 1.6,
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 96,
+            height: 100,
+            child: Image.asset(
+              'assets/maskot_1.png',
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                return const Center(
+                  child: Icon(
+                    Icons.error_outline,
+                    color: Colors.yellow,
+                    size: 28,
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -320,12 +345,6 @@ class _FeaturePageState extends State<FeaturePage> {
               ),
               _buildSortButton(),
             ],
-          ),
-          const SizedBox(height: 18),
-          Text(
-            'Menampilkan ${items.length} ${info.title.toLowerCase()} untuk eksplorasi belajarmu',
-            style: GoogleFonts.nunito(
-                fontSize: 12, color: kMuted, height: 1.6),
           ),
           const SizedBox(height: 18),
           if (items.isEmpty)
@@ -436,8 +455,6 @@ class _FeaturePageState extends State<FeaturePage> {
                 alignment: Alignment.center,
                 child: VectorIcon(
                     type: info.icon, color: kGreen.withAlpha(150), size: 64),
-                // Kalau nanti model punya field gambar, ganti dengan:
-                // child: Image.network(item.imageUrl, fit: BoxFit.cover),
               ),
               Positioned(
                 left: 16,

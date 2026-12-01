@@ -1,6 +1,8 @@
 import 'dart:ui'; // PointMode
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'PusatBantuan_Page.dart';
+import 'Hubungi_Page.dart';
 
 // ---------- Warna ----------
 const kDark = Color(0xFF184E43);
@@ -155,14 +157,22 @@ class VectorIcon extends StatelessWidget {
 class SipaTopBar extends StatelessWidget {
   const SipaTopBar({super.key});
 
-  Widget _circleButton(IconData icon) => Container(
-        width: 36,
-        height: 36,
-        decoration: const BoxDecoration(
-          color: Color(0xFFEBF5F3),
-          shape: BoxShape.circle,
+  Widget _circleButton({
+    required IconData icon,
+    required VoidCallback onTap,
+  }) =>
+      InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Container(
+          width: 36,
+          height: 36,
+          decoration: const BoxDecoration(
+            color: Color(0xFFEBF5F3),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: kDark, size: 20),
         ),
-        child: Icon(icon, color: kDark, size: 20),
       );
 
   @override
@@ -197,9 +207,25 @@ class SipaTopBar extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          _circleButton(Icons.help_outline_rounded),
+          _circleButton(
+            icon: Icons.help_outline_rounded,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const HelpCenterPage()),
+              );
+            },
+          ),
           const SizedBox(width: 8),
-          _circleButton(Icons.chat_bubble_outline_rounded),
+          _circleButton(
+            icon: Icons.chat_bubble_outline_rounded,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ContactUsPage()),
+              );
+            },
+          ),
         ],
       ),
     );
